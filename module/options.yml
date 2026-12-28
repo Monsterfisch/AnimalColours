@@ -12,7 +12,7 @@ options:
     display: Switch
     contents:
       type: boolean
-      value: true
+      value: false
   - url: animal-colours.camels
     name: animal-colours-camels
     text: '{{camels}}'

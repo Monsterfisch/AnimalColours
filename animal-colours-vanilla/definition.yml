@@ -1,0 +1,20 @@
+name: animal-colours-vanilla
+display-name: Animal Colours Vanilla
+author: Monsterfish
+version: 1.0.2
+type: plugin
+game:
+- SHC==1.41
+- SHCE==1.41
+family:
+- name: animal-colours
+  root: true
+  members:
+  - animal-colours-recommended
+  default: animal-colours-recommended
+meta:
+  version: 1.0.0
+dependencies:
+  framework: ^3.0.7
+  frontend: '>=1.0.17'
+  animal-colours: ^1.0.2

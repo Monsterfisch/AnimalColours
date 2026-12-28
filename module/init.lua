@@ -107,9 +107,9 @@ jmp BACK
 ]]
 
 local function scan(pattern, what)
-  local ok, address = pcall(core.scanForAOB, pattern)
+  local ok, address = pcall(core.AOBScan, pattern)
   if not ok or address == nil or address == 0 then
-    log(WARNING, "animal-colours: " .. what .. " not found; nothing changed")
+    log(ERROR, "animal-colours: " .. what .. " not found; nothing changed")
     return nil
   end
   return address
@@ -119,13 +119,13 @@ local M = {}
 
 function M:enable(config)
   config = type(config) == "table" and config or {}
-  if config.enabled == false then return end
+  if config.enabled ~= true then return end
   local draw = scan(DRAW_AOB, "the unit drawing")
   local slots = scan(SLOTS_AOB, "the colour choice")
   if not draw or not slots then return end
   local owner = core.readInteger(draw + DRAW.owner)
   if owner ~= core.readInteger(slots + 1) then
-    log(WARNING, "animal-colours: the drawing code is not the one this module knows; nothing changed")
+    log(ERROR, "animal-colours: the drawing code is not the one this module knows; nothing changed")
     return
   end
   local flags = core.allocate(TYPES, true)
